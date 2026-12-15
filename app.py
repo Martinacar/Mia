@@ -29,7 +29,7 @@ mic = st.audio_input("Or speak to Mia")
 if mic is not None and mic.file_id != st.session_state.last_mic and not text:
     st.session_state.last_mic = mic.file_id
     heard = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model="gemini-3.8-flash-lite",
         contents=[{"role": "user", "parts": [
             {"text": "Write down exactly what is said. Reply with only the words."},
             {"inline_data": {"mime_type": "audio/wav",
@@ -45,7 +45,7 @@ if text:
 
     st.session_state.history.append({"role": "user", "parts": [{"text": text}]})
     reply = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.8-flash-lite",
         contents=st.session_state.history,
         config={"system_instruction": persona},
     )
