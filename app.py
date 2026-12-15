@@ -6,7 +6,7 @@ st.set_page_config(page_title="Mia", page_icon="💬")
 st.title("Mia")
 st.caption("Your calm and organised assistant.")
 
-client = genai.Client(st.secrets.get("GEMINI_API_KEY"))
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 persona = (
     "You are Mia, a calm and organised personal assistant for Martina. "
