@@ -45,7 +45,7 @@ if text:
 
     st.session_state.history.append({"role": "user", "parts": [{"text": text}]})
     reply = client.models.generate_content(
-        model="gemini-3.8-flash-lite",
+        model="gemini-3.8-flash",
         contents=st.session_state.history,
         config={"system_instruction": persona},
     )
